@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opret post</title>
+    <link th:href="@{/css/styles.css}" rel="stylesheet" />
+</head>
+<body>
+<h3>Opret post</h3>
+<p th:text="${msg}"></p>
+<form method="post" action="/opretpost">
+    <label for="text">Text</label>
+    <input type="text" id="text" name="text" required />
+
+    <label for="image">Image URL</label>
+    <input type="text" id="image" name="image" required />
+
+    <button type="submit">Opret post</button>
+</form>
+</body>
+</html>

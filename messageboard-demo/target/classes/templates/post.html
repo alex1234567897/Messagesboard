@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<title>Frontpage</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+
+<body>
+<h1>Message Board</h1>
+<p><a href="/logout">Logout</a></p>
+<p><a href="/opretpost">Opret post</a></p>
+<h3>Variant 1 Simpel liste </h3>
+<ul class="post-list">
+    <li th:each="post : ${postList}">
+        <img th:src="@{/images/{img}(img=${post.image})}" width="60" alt="img"/>
+        <span th:text="${post.text}">Post text</span>
+    </li>
+</ul>
+
+<h3>Variant 2 Table med data</h3>
+<table>
+    <thead>
+    <tr>
+        <th>Image</th>
+        <th>Post</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="post : ${postList}">
+        <td>
+            <img th:src="@{/images/{img}(img=${post.image})}" width="60" alt="img"/>
+        </td>
+        <td th:text="${post.text}"></td>
+        <td>
+            <a th:href="@{/posts/{id}(id=${post.post_id})}"
+               th:text="${post.text}">
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Variant 3 div/cards - blog/feed </h3>
+<div class="post-container">
+    <div class="post" th:each="post : ${postList}">
+        <img th:src="@{/images/{img}(img=${post.image})}" width="120">
+        <p th:text="${post.text}"></p>
+    </div>
+</div>
+
+<h3>Variant 4 Grid (galleri) </h3>
+<div class="grid">
+    <div class="card" th:each="post : ${postList}">
+        <img th:src="@{/images/{img}(img=${post.image})}">
+        <p th:text="${post.text}"></p>
+    </div>
+</div>
+
+<h3>Variant 5 klikbar</h3>
+<ul>
+    <li th:each="post : ${postList}">
+        <a th:href="@{/posts/{id}(id=${post.post_id})}">
+            <img th:src="@{/images/{img}(img=${post.image})}" width="60">
+            <span th:text="${post.text}"></span>
+        </a>
+    </li>
+</ul>
+</body>
+</html>
